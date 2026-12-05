@@ -1,0 +1,22 @@
+# 依赖与构建产物（本项目零依赖，保留以防将来引入）
+node_modules/
+dist/
+build/
+*.tsbuildinfo
+
+# 编辑器与系统
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# 本地临时文件
+*.tmp
+*.log
+.env
+.env.local
+
+# 截图与测试产物（验证时生成，不入库）
+/tmp-shots/
+*.png.tmp

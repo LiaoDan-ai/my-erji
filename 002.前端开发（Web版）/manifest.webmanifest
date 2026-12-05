@@ -1,0 +1,17 @@
+{
+  "name": "日记本 · 每天 3 分钟，把一天过明白",
+  "short_name": "日记本",
+  "description": "结构化复盘型个人日记：开心的事、不开心的事、反思、改进、收获。数据只留在本机。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF4EA",
+  "theme_color": "#FBF4EA",
+  "lang": "zh-CN",
+  "categories": ["lifestyle", "productivity"],
+  "icons": [
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

@@ -23,6 +23,7 @@ import base64
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -67,19 +68,33 @@ TOKEN = read_token()
 
 
 def api(method: str, path: str, body=None):
+    """调 GitHub API。网络偶发 DNS 抖动 / 限流时自动重试。"""
     data = json.dumps(body).encode("utf-8") if body is not None else None
-    req = urllib.request.Request(API + path, data=data, method=method)
-    req.add_header("Authorization", f"Bearer {TOKEN}")
-    req.add_header("Accept", "application/vnd.github+json")
-    req.add_header("X-GitHub-Api-Version", "2022-11-28")
-    req.add_header("Content-Type", "application/json")
-    try:
-        with urllib.request.urlopen(req, timeout=60) as resp:
-            raw = resp.read().decode("utf-8")
-            return json.loads(raw) if raw else {}
-    except urllib.error.HTTPError as e:
-        raw = e.read().decode("utf-8", "replace")[:400]
-        raise SystemExit(f"{method} {path} → {e.code} {raw}")
+    last = None
+    for attempt in range(5):
+        req = urllib.request.Request(API + path, data=data, method=method)
+        req.add_header("Authorization", f"Bearer {TOKEN}")
+        req.add_header("Accept", "application/vnd.github+json")
+        req.add_header("X-GitHub-Api-Version", "2022-11-28")
+        req.add_header("Content-Type", "application/json")
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                raw = resp.read().decode("utf-8")
+                return json.loads(raw) if raw else {}
+        except urllib.error.HTTPError as e:
+            raw = e.read().decode("utf-8", "replace")[:400]
+            if e.code in (403, 429) and attempt < 4:   # 限流 → 等一等再来
+                wait = 5 * (attempt + 1)
+                print(f"  ! {method} {path} → {e.code}，{wait}s 后重试")
+                time.sleep(wait)
+                continue
+            raise SystemExit(f"{method} {path} → {e.code} {raw}")
+        except urllib.error.URLError as e:
+            last = e
+            wait = 3 * (attempt + 1)
+            print(f"  ! {method} {path} 网络异常（{e.reason}），{wait}s 后重试")
+            time.sleep(wait)
+    raise SystemExit(f"{method} {path} 反复失败：{last}")
 
 
 def collect(root: Path) -> list[Path]:
@@ -119,6 +134,25 @@ def main() -> int:
         entries.append({"path": rel, "mode": "100644", "type": "blob", "sha": blob["sha"]})
         if i % 25 == 0:
             print(f"  blob {i}/{len(files)}")
+
+    # 仓库里有、本地已经删掉的文件 → 需要显式确认才删（tree 里 sha=null 即删除）
+    local_paths = {f.relative_to(root).as_posix() for f in files}
+    base_flat = api("GET", f"/git/trees/{base_tree}?recursive=1")
+    gone = [
+        it["path"] for it in base_flat.get("tree", [])
+        if it.get("type") == "blob" and it["path"] not in local_paths
+    ]
+    if gone:
+        print(f"\n仓库里有、本地已不存在的文件（{len(gone)} 个）：")
+        for path in gone:
+            print("  - " + path)
+        if "--apply-deletions" in sys.argv:
+            print("→ 按 --apply-deletions 执行删除")
+            for path in gone:
+                entries.append({"path": path, "mode": "100644", "type": "blob", "sha": None})
+        else:
+            print("→ 未加 --apply-deletions，保留不动（加该参数才会删除）")
+    print()
 
     tree = api("POST", "/git/trees", {"base_tree": base_tree, "tree": entries})
     print("新 tree:", tree["sha"][:10], f"（{len(tree['tree'])} 个条目）")

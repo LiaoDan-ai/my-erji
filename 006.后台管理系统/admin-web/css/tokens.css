@@ -1,0 +1,234 @@
+/* ============================================================
+   设计令牌 —— 取自 UI 美术稿（daily-diary/index.html）
+   视觉语言：暖奶油纸底 + 陶土红品牌色 + 每个分区一个身份色
+   ============================================================ */
+
+:root {
+  color-scheme: light;
+
+  /* —— 纸 —— */
+  --paper:       #FBF4EA;   /* 内容区底（暖奶油） */
+  --paper-deep:  #E7DED0;   /* 画布外圈 */
+  --surface:     #FFFFFF;   /* 卡片 / 图表画布 */
+  --surface-2:   #FAEDE4;   /* 品牌浅底（连续天数卡、选中态） */
+
+  /* —— 便签底色 —— */
+  --field:       #F8F0E5;   /* 输入框 / 未选中 */
+  --field-2:     #F4EBDC;   /* 次级 */
+  --field-3:     #F6DDB4;   /* 心情选中格 */
+  --field-4:     #F1E9F2;   /* 紫色浅底 */
+  --field-5:     #F1E8DC;   /* 日历·未记录 */
+  --field-6:     #F8EAD3;   /* 日历·心情≥4 */
+  --field-7:     #EFE4D4;   /* 日历·心情 3 */
+  --field-8:     #E4E8EF;   /* 日历·心情 1-2 */
+  --field-9:     #FBF6EE;   /* 空态 / 无记录 */
+  --field-10:    #F0E6D6;   /* 附件占位 */
+
+  /* —— 墨 —— */
+  --ink:         #1D2129;
+  --ink-2:       #4E5969;
+  --ink-3:       #A3907B;
+  --ink-4:       #C3B2A0;
+  --rule:        #EFE4D4;
+  --rule-2:      #F1E8DC;
+  --rule-strong: #CBBBA7;
+
+  /* —— 陶土红：品牌色 —— */
+  --brand:       #B65C3C;
+  --brand-deep:  #9E4E33;
+  --brand-soft:  #FAEDE4;
+  --brand-line:  #F3D2BF;   /* 品牌浅描边 */
+
+  /* —— 分区身份色 —— */
+  --purple:      #8F5FA8;   /* 心情（美术稿 #9A6BB2，对比度 4.10 → 压暗至 4.81） */
+  --purple-deep: #7E5E9C;
+  --purple-soft: #F1E9F2;
+  --amber:       #9E6624;   /* 开心的事（美术稿 #A9702A，4.17 → 4.79） */
+  --amber-dot:   #D9A05A;
+  --amber-deep:  #B0641E;
+  --rose:        #B2506B;   /* 不开心的事 */
+  --pine:        #4A8069;   /* 反思（美术稿 #4E8570，4.27 → 4.58） */
+  --green:       #5A7F53;   /* 收获 */
+  --slate:       #4E5969;   /* 标签 / 附件 */
+
+  /* —— 图表 —— */
+  --chart:       #C0803C;   /* 折线 / 排行条 */
+  --series-1:    #C0803C;   /* 旧名别名（图表单序列色） */
+
+  /* —— 情绪色阶（数据色，PRD 8.2；勿与界面身份色混用） —— */
+  --m5: #B25E05;   /* 很好 */
+  --m4: #DE9C3C;   /* 不错 */
+  --m3: #7C8695;   /* 一般 */
+  --m2: #6FA6DF;   /* 低落 */
+  --m1: #24569E;   /* 很差 */
+
+  /* —— 状态色与容器底 —— */
+  --chip-on-fg:      #FFFFFF;   /* 选中芯片上的文字色 */
+  --field-on-block:  color-mix(in srgb, #FFFFFF 66%, transparent); /* 便签块内输入底（亮色：压浅） */
+  --col-todo-bg:     #F5EDE1;   /* 看板·待改进 */
+  --col-doing-bg:    #FBF4EA;   /* 看板·进行中 */
+  --col-done-bg:     #EDF3E9;   /* 看板·已改进 */
+  --banner-bg:       #F7E9F1;   /* 逾期提醒条 */
+  --banner-ink:      #9E2F63;
+  --chart-grid:  #EFE4D4;
+  --chart-axis:  #CBBBA7;
+  --chart-ink:   #A3907B;
+
+  /* —— 状态 —— */
+  --good:        #5A7F53;
+  --critical:    #B2506B;
+
+  /* —— 阴影：克制，只给浮起元素 —— */
+  --lift-1: 0 1px 2px rgba(93, 73, 58, .06);
+  --lift-2: 0 8px 28px rgba(93, 73, 58, .14);
+
+  /* —— 字体 —— */
+  --font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  /* —— 字号（设计稿 10–26px，可被设置页放大） —— */
+  --fs-scale: 1;
+  --fs-xs:   calc(11px * var(--fs-scale));
+  --fs-sm:   calc(12px * var(--fs-scale));
+  --fs-base: calc(13px * var(--fs-scale));
+  --fs-md:   calc(14px * var(--fs-scale));
+  --fs-lg:   calc(16px * var(--fs-scale));
+  --fs-xl:   calc(20px * var(--fs-scale));
+  --fs-2xl:  calc(24px * var(--fs-scale));
+  --fs-hero: calc(26px * var(--fs-scale));
+
+  /* —— 间距 —— */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
+
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius:    8px;
+  --radius-md: 9px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
+  --radius-pill: 999px;
+
+  --tap: 44px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+}
+
+/* —— 暗色：同一套暖色相在深底上重新取步进 —— */
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --paper:       #17130F;
+    --paper-deep:  #0F0C0A;
+    --surface:     #221E1A;
+    --surface-2:   #2E2420;
+    --field:       #2A2521;
+    --field-2:     #322B26;
+    --field-3:     #6A4E2C;
+    --field-4:     #3A2E42;
+    --field-5:     #262019;
+    --field-6:     #4A3A22;
+    --field-7:     #37302A;
+    --field-8:     #2A2E38;
+    --field-9:     #1E1A16;
+    --field-10:    #322B25;
+    --ink:         #F0EAE1;
+    --ink-2:       #B5A99A;
+    --ink-3:       #8B8073;
+    --ink-4:       #6E6459;
+    --rule:        #332D27;
+    --rule-2:      #2A2521;
+    --rule-strong: #4A4239;
+    --brand:       #D9805A;
+    --brand-deep:  #E59272;
+    --brand-soft:  #33241D;
+    --brand-line:  #4A2E1C;
+    --purple:      #B08FC4;
+    --purple-deep: #C0A2D2;
+    --purple-soft: #322941;
+    --amber:       #D19A4F;
+    --amber-dot:   #D9A05A;
+    --amber-deep:  #E0AA63;
+    --rose:        #D07E96;
+    --pine:        #6FA893;
+    --green:       #7FA777;
+    --slate:       #A0A8B2;
+    --chart:       #D89A54;
+    --series-1:    #D89A54;
+    --m5: #CB9230;  --m4: #A6752A;  --m3: #6E7784;  --m2: #4A86D4;  --m1: #5E9AE0;
+    --chart-grid:  #332D27;
+    --chart-axis:  #4A4239;
+    --chart-ink:   #8B8073;
+  --chip-on-fg:      #16181D;
+  --field-on-block:  color-mix(in srgb, #FFFFFF 9%, transparent);
+  --col-todo-bg:     #2B241C;
+  --col-doing-bg:    #241F1A;
+  --col-done-bg:     #1D2620;
+  --banner-bg:       #2E1D26;
+  --banner-ink:      #E694B8;
+    --chip-on-fg:      #16181D;
+    --field-on-block:  color-mix(in srgb, #FFFFFF 9%, transparent);
+    --col-todo-bg:     #2B241C;
+    --col-doing-bg:    #241F1A;
+    --col-done-bg:     #1D2620;
+    --banner-bg:       #2E1D26;
+    --banner-ink:      #E694B8;
+    --good:        #7FA777;
+    --critical:    #D07E96;
+    --lift-1: 0 1px 2px rgba(0, 0, 0, .4);
+    --lift-2: 0 8px 28px rgba(0, 0, 0, .5);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper:       #17130F;
+  --paper-deep:  #0F0C0A;
+  --surface:     #221E1A;
+  --surface-2:   #2E2420;
+  --field:       #2A2521;
+  --field-2:     #322B26;
+  --field-3:     #6A4E2C;
+  --field-4:     #3A2E42;
+  --field-5:     #262019;
+  --field-6:     #4A3A22;
+  --field-7:     #37302A;
+  --field-8:     #2A2E38;
+  --field-9:     #1E1A16;
+  --field-10:    #322B25;
+  --ink:         #F0EAE1;
+  --ink-2:       #B5A99A;
+  --ink-3:       #8B8073;
+  --ink-4:       #6E6459;
+  --rule:        #332D27;
+  --rule-2:      #2A2521;
+  --rule-strong: #4A4239;
+  --brand:       #D9805A;
+  --brand-deep:  #E59272;
+  --brand-soft:  #33241D;
+  --brand-line:  #4A2E1C;
+  --purple:      #B08FC4;
+  --purple-deep: #C0A2D2;
+  --purple-soft: #322941;
+  --amber:       #D19A4F;
+  --amber-dot:   #D9A05A;
+  --amber-deep:  #E0AA63;
+  --rose:        #D07E96;
+  --pine:        #6FA893;
+  --green:       #7FA777;
+  --slate:       #A0A8B2;
+  --chart:       #D89A54;
+  --m5: #CB9230;  --m4: #A6752A;  --m3: #6E7784;  --m2: #4A86D4;  --m1: #5E9AE0;
+  --chart-grid:  #332D27;
+  --chart-axis:  #4A4239;
+  --chart-ink:   #8B8073;
+  --good:        #7FA777;
+  --critical:    #D07E96;
+  --lift-1: 0 1px 2px rgba(0, 0, 0, .4);
+  --lift-2: 0 8px 28px rgba(0, 0, 0, .5);
+}
+
+/* 字号档位 */
+:root[data-fontscale="sm"] { --fs-scale: .92; }
+:root[data-fontscale="md"] { --fs-scale: 1; }
+:root[data-fontscale="lg"] { --fs-scale: 1.12; }
+:root[data-fontscale="xl"] { --fs-scale: 1.24; }

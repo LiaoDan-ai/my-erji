@@ -1,0 +1,59 @@
+[
+  {
+    "goto": "http://127.0.0.1:8780/tools/e2e/seed.html",
+    "after": 1800
+  },
+  {
+    "wait": 900
+  },
+  {
+    "eval": "'【A】今日页删改进项 → 看板立即少一张'"
+  },
+  {
+    "eval": "(async()=>{const d=new Date();d.setDate(d.getDate()-2);const p=n=>String(n).padStart(2,'0');const ds=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());location.hash='#/today?date='+ds;await new Promise(r=>setTimeout(r,2600));const before=document.querySelectorAll('.imp-row').length;const del=document.querySelector('.imp-row .item-del');if(!del) return '诊断：路由='+location.hash+' | imp-row='+before+' | imp-content='+document.querySelectorAll('.imp-content').length+' | 改进区块='+(([...document.querySelectorAll('.block')].find(b=>b.textContent.includes('改进'))||{}).innerText||'无').slice(0,60).split(String.fromCharCode(10)).join('/');del.click();await new Promise(r=>setTimeout(r,2600));return '改进项 '+before+' → '+document.querySelectorAll('.imp-row').length;})()"
+  },
+  {
+    "hash": "#/improvements",
+    "after": 1500
+  },
+  {
+    "eval": "'看板卡片数：'+document.querySelectorAll('.board-item').length"
+  },
+  {
+    "eval": "'【B】标签改名 → 详情页/时间轴立即变'"
+  },
+  {
+    "hash": "#/tags",
+    "after": 1400
+  },
+  {
+    "eval": "(()=>{const chips=[...document.querySelectorAll('.tag-row .chip')].map(c=>c.textContent);return '标签页显示：'+chips.slice(0,3).join(' / ');})()"
+  },
+  {
+    "eval": "(()=>{const b=[...document.querySelectorAll('.link-btn')].find(x=>x.textContent==='重命名');b.click();return '点了重命名';})()"
+  },
+  {
+    "wait": 800
+  },
+  {
+    "eval": "(()=>{const inp=document.querySelector('.sheet .input');inp.value='改名后的标签';return '输入了新名字';})()"
+  },
+  {
+    "click": ".sheet-actions .btn:last-child"
+  },
+  {
+    "wait": 1600
+  },
+  {
+    "eval": "(()=>{const chips=[...document.querySelectorAll('.tag-row .chip')].map(c=>c.textContent);return '改完后标签页：'+chips.slice(0,3).join(' / ');})()"
+  },
+  {
+    "eval": "'【C】全局：无报错'"
+  },
+  {
+    "eval": "document.querySelectorAll('#fatal').length ? '有全局错误：'+document.querySelector('#fatal').textContent : '无全局错误 ✓'"
+  },
+  {
+    "eval": "document.querySelector('.toast')?.textContent || '无 toast ✓'"
+  }
+]

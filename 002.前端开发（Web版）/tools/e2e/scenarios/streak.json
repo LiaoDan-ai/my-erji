@@ -1,0 +1,19 @@
+[
+  { "eval": "(async()=>{const u='streak'+Date.now().toString().slice(-6);const r=await fetch('http://127.0.0.1:8000/api/auth/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password:'test1234'})});const d=await r.json();localStorage.setItem('diary.token.v1',d.token);localStorage.setItem('diary.user.v1',JSON.stringify(d.user));localStorage.setItem('diary.settings.v1',JSON.stringify({onboardingDone:true,reminderEnabled:false}));window.__u=u;return '① 注册 '+u;})()" },
+  { "goto": "http://127.0.0.1:8780/index.html?st=1#/today", "after": 4000 },
+
+  { "eval": "'② 初始连续：侧栏='+(document.querySelector('.streak-card-num')?.textContent||'?')+' 顶栏='+(document.querySelector('.streak-pill b')?.textContent||'?')" },
+
+  { "eval": "(async()=>{const m=[...document.querySelectorAll('.mood-btn')];if(m.length>3)m[3].click();await new Promise(r=>setTimeout(r,500));const ta=document.querySelector('textarea');if(ta){ta.value='今天的反思';ta.dispatchEvent(new Event('input',{bubbles:true}));}await new Promise(r=>setTimeout(r,600));const add=[...document.querySelectorAll('button')].find(b=>/添加一条/.test(b.textContent));add?.click();await new Promise(r=>setTimeout(r,700));const ins=[...document.querySelectorAll('input[type=text], input:not([type])')];const hp=ins[ins.length-1];if(hp){hp.value='一件开心的事';hp.dispatchEvent(new Event('input',{bubbles:true}));}await new Promise(r=>setTimeout(r,1000));return '③ 已填完内容';})()" },
+
+  { "eval": "(async()=>{const b=[...document.querySelectorAll('.complete-btn')][0];b.click();await new Promise(r=>setTimeout(r,3500));return '④ 点完成后：按钮='+b.textContent.slice(0,6)+' 连续='+(document.querySelector('.streak-card-num')?.textContent||'?');})()" },
+  { "eval": "'⑤ 连续天数立即更新（不刷新）：侧栏='+(document.querySelector('.streak-card-num')?.textContent||'?')+' 顶栏='+(document.querySelector('.streak-pill b')?.textContent||'?')+' | 本月='+(document.querySelector('.streak-card-note')?.textContent||'?')" },
+
+  { "eval": "(async()=>{const b=[...document.querySelectorAll('.complete-btn')][0];b.click();await new Promise(r=>setTimeout(r,3500));return '⑥ 取消完成后：按钮='+b.textContent.slice(0,6)+' 连续='+(document.querySelector('.streak-card-num')?.textContent||'?');})()" },
+  { "eval": "'⑦ 取消后连续天数回退：侧栏='+(document.querySelector('.streak-card-num')?.textContent||'?')+' 顶栏='+(document.querySelector('.streak-pill b')?.textContent||'?')+' | 本月='+(document.querySelector('.streak-card-note')?.textContent||'?')" },
+
+  { "eval": "(async()=>{const b=[...document.querySelectorAll('.complete-btn')][0];b.click();await new Promise(r=>setTimeout(r,3500));return '⑧ 再次完成：连续='+(document.querySelector('.streak-card-num')?.textContent||'?');})()" },
+
+  { "eval": "(async()=>{const m=await import('/js/domain/analytics.js');const s=await import('/js/core/store.js');const l=await s.allEntries();const st=m.computeStreak(l);const ms=m.moodStats(l);return '⑨ 口径核对：完成条数='+l.filter(x=>x.completed).length+' streak.current='+st.current+' moodStats.count='+ms.count+'（三者应一致）';})()" },
+  { "eval": "'⑩ 无全局错误：'+(document.getElementById('fatal')?'✗ '+document.getElementById('fatal').textContent.slice(0,80):'✓')" }
+]

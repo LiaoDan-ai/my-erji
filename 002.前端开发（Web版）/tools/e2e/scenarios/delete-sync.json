@@ -1,0 +1,77 @@
+[
+  {
+    "goto": "http://127.0.0.1:8780/tools/e2e/seed.html",
+    "after": 1800
+  },
+  {
+    "wait": 900
+  },
+  {
+    "eval": "(async()=>{const s=await import('/js/core/store.js');const l=await s.allEntries();const t=l.find(e=>e.improvements&&e.improvements.length&&e.happy.length);window.__eid=t.id;window.__etitle=t.title||t.date;location.hash='#/entry/'+t.id;await new Promise(r=>setTimeout(r,1300));return '打开详情：'+(t.title||t.date)+' | 标题='+(document.querySelector('.entry-title')?.textContent||'无');})()"
+  },
+  {
+    "wait": 1400
+  },
+  {
+    "eval": "'删除前：时间轴应有 '+(document.querySelectorAll('.tl-item').length)+' 条'"
+  },
+  {
+    "eval": "(()=>{const b=[...document.querySelectorAll('.entry-actions .btn')].find(x=>x.textContent.includes('删除'));b.click();return '点了删除';})()"
+  },
+  {
+    "wait": 700
+  },
+  {
+    "eval": "(()=>{const b=[...document.querySelectorAll('.sheet-actions .btn')].find(x=>x.textContent.includes('删除'));if(!b)return '确认框里没有删除按钮';b.click();return '点了确认删除';})()"
+  },
+  {
+    "wait": 1600
+  },
+  {
+    "eval": "location.hash + ' | toast：'+(document.querySelector('.toast')?.textContent||'无')"
+  },
+  {
+    "hash": "#/timeline",
+    "after": 1600
+  },
+  {
+    "eval": "(()=>{const hit=[...document.querySelectorAll('.tl-item')].some(x=>x.textContent.includes(window.__etitle));return '时间轴里还有这条吗：'+(hit?'有 ✗ 没同步':'没有 ✓ 已同步');})()"
+  },
+  {
+    "hash": "#/calendar",
+    "after": 1400
+  },
+  {
+    "eval": "'日历有记录天数：'+document.querySelectorAll('.cal-cell.has-entry').length"
+  },
+  {
+    "hash": "#/improvements",
+    "after": 1400
+  },
+  {
+    "eval": "'看板卡片数：'+document.querySelectorAll('.board-item').length"
+  },
+  {
+    "hash": "#/trash",
+    "after": 1400
+  },
+  {
+    "eval": "(()=>{const rows=document.querySelectorAll('.rows .row');return '回收站 '+rows.length+' 条 · 第一条：'+(rows[0]?.innerText.split(String.fromCharCode(10)).join(' ')||'空');})()"
+  },
+  {
+    "eval": "(()=>{const b=[...document.querySelectorAll('.rows .btn')].find(x=>x.textContent.includes('恢复'));if(!b)return '没有恢复按钮';b.click();return '点了恢复';})()"
+  },
+  {
+    "wait": 1600
+  },
+  {
+    "eval": "(()=>{const hit=[...document.querySelectorAll('.tl-item')].some(x=>x.textContent.includes(window.__etitle));return '恢复后回收站里还有吗：'+(hit?'有':'没有 ✓');})()"
+  },
+  {
+    "hash": "#/timeline",
+    "after": 1500
+  },
+  {
+    "eval": "(()=>{const hit=[...document.querySelectorAll('.tl-item')].some(x=>x.textContent.includes(window.__etitle));return '恢复后时间轴里有这条：'+(hit?'✓ 已同步':'没有 ✗');})()"
+  }
+]

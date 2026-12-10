@@ -2,6 +2,7 @@
 node_modules/
 dist/
 build/
+unpackage/
 *.tsbuildinfo
 
 # 编辑器与系统
@@ -20,3 +21,13 @@ Thumbs.db
 # 截图与测试产物（验证时生成，不入库）
 /tmp-shots/
 *.png.tmp
+
+# 后端（005）与管理端（006）
+# 环境变量含数据库口令，绝不入库
+005.后端开发/.env
+006.后台管理系统/admin-api/.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/

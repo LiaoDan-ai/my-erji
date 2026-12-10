@@ -1,0 +1,47 @@
+[
+  {
+    "goto": "http://127.0.0.1:8780/tools/e2e/seed.html",
+    "after": 1800
+  },
+  {
+    "wait": 900
+  },
+  {
+    "eval": "(async()=>{const d=new Date();d.setDate(d.getDate()-2);const ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');location.hash='#/today?date='+ds;await new Promise(r=>setTimeout(r,2600));return '切到 '+ds;})()"
+  },
+  {
+    "wait": 1300
+  },
+  {
+    "eval": "document.querySelectorAll('.imp-content').length + ' 个改进项输入框'"
+  },
+  {
+    "type": [
+      ".imp-content",
+      "这是修复后写入的改进内容"
+    ]
+  },
+  {
+    "wait": 1600
+  },
+  {
+    "eval": "(async()=>{const s=await import('/js/core/store.js');const l=await s.allEntries();const e=l.find(x=>(x.improvements||[]).some(i=>(i.content||'').includes('修复后写入')));if(e) return '✓ 库里已存：'+e.improvements.find(i=>i.content.includes('修复后写入')).content;const d=new Date();d.setDate(d.getDate()-2);const p=n=>String(n).padStart(2,'0');const ds=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());const one=await s.getEntryByDate(ds);return '✗ 没找到 | 该日 '+ds+' 的改进项数='+((one?.improvements||[]).length)+' | 内容='+JSON.stringify((one?.improvements||[]).map(i=>i.content)).slice(0,120)+' | 全部改进项样例='+JSON.stringify(l.flatMap(x=>(x.improvements||[]).map(i=>i.content))).slice(0,120);})()"
+  },
+  {
+    "reload": true,
+    "after": 2000
+  },
+  {
+    "eval": "(async()=>{const d=new Date();d.setDate(d.getDate()-2);const ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');location.hash='#/today?date='+ds;await new Promise(r=>setTimeout(r,2600));const v=document.querySelector('.imp-content')?.value;return '刷新后输入框的值：'+(v||'（空）');})()"
+  },
+  {
+    "wait": 900
+  },
+  {
+    "hash": "#/improvements",
+    "after": 1400
+  },
+  {
+    "eval": "(()=>{const c=[...document.querySelectorAll('.board-item-text')].map(x=>x.textContent);return '看板内容示例：'+c.slice(0,3).join(' / ');})()"
+  }
+]

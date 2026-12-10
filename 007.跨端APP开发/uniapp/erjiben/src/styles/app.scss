@@ -1,0 +1,452 @@
+/* ============================================================
+   styles/app.scss —— 全局基础样式（跨端）
+
+   对应 002 的 css/base.css + css/components.css，
+   视觉与 Web 版保持一致，只做两处适配：
+   1. px → rpx（002 的 1px ≈ 这里的 2rpx）
+   2. div/span → view/text（uniapp 组件）
+   ============================================================ */
+
+page {
+  background: $paper-deep;
+  color: $ink;
+  font-family: $font-sans;
+  font-size: $fs-base;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+view, text, scroll-view, input, textarea, button {
+  box-sizing: border-box;
+}
+
+/* —— 骨架 —— */
+.app-shell {
+  min-height: 100vh;
+  background: $paper;
+  display: flex;
+  flex-direction: column;
+}
+
+.frame {
+  flex: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.view {
+  flex: 1;
+  width: 100%;
+  max-width: 750rpx;
+  margin: 0 auto;
+  padding: 0 $sp-4 calc(#{$sp-7} + 100rpx);
+  box-sizing: border-box;
+}
+
+/* —— 顶栏 —— */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $sp-3;
+  min-height: 120rpx;
+  padding: $sp-3 $sp-4;
+  background: $paper;
+  border-bottom: 1px solid $rule;
+}
+.topbar-l { display: flex; align-items: baseline; gap: $sp-3; min-width: 0; }
+.topbar-r { display: flex; align-items: center; gap: $sp-2; flex: none; }
+.topbar-title {
+  font-size: $fs-xl;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.topbar-sub { font-size: $fs-sm; color: $ink-3; white-space: nowrap; }
+.topbar-link {
+  font-size: $fs-sm;
+  color: $purple-deep;
+  white-space: nowrap;
+}
+
+/* 保存状态 */
+.save-state { font-size: $fs-sm; color: $ink-3; white-space: nowrap; }
+.save-state.is-err { color: $critical; }
+
+/* 图标按钮 */
+.icon-btn {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: $radius;
+  background: $surface;
+  color: $ink-2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.icon-btn.is-danger { color: $critical; background: none; }
+
+/* —— 底部标签栏 —— */
+.tabbar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 30;
+  display: flex;
+  background: $surface;
+  border-top: 1px solid $rule;
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.tabbar-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4rpx;
+  padding: 12rpx 0 14rpx;
+  color: $ink-3;
+  font-size: $fs-xs;
+}
+.tabbar-item.is-on { color: $brand; font-weight: 600; }
+.tabbar-item .ico { width: 44rpx; height: 44rpx; }
+
+/* —— 卡片 —— */
+.card {
+  background: $surface;
+  border-radius: $radius-lg;
+  padding: $sp-4;
+  margin-bottom: $sp-3;
+  box-shadow: $lift-1;
+}
+.chart-card {
+  background: $surface;
+  border-radius: $radius-lg;
+  padding: $sp-4;
+  margin-bottom: $sp-4;
+  box-shadow: $lift-1;
+}
+.chart-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $sp-3;
+  margin-bottom: $sp-3;
+}
+/* 标题与副标题要分行 —— 002 里它们是两个块级元素 */
+.chart-head > view:first-child { flex: 1; min-width: 0; }
+.chart-title { font-size: $fs-lg; font-weight: 650; color: $ink; display: block; }
+.chart-sub { font-size: $fs-sm; color: $ink-3; margin-top: 4rpx; display: block; }
+.chart-note { font-size: $fs-sm; color: $ink-3; white-space: nowrap; }
+.chart-empty {
+  padding: $sp-6 0;
+  text-align: center;
+  color: $ink-3;
+  font-size: $fs-sm;
+}
+.chart-body { width: 100%; }
+
+/* —— 按钮 —— */
+.btn {
+  min-height: $tap;
+  padding: 0 $sp-4;
+  border-radius: $radius;
+  border: 1px solid transparent;
+  font-size: $fs-base;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  line-height: 1.2;
+}
+.btn-block { width: 100%; }
+.btn-sm { min-height: 64rpx; padding: 0 $sp-3; font-size: $fs-sm; }
+.btn-accent { background: $brand; color: #FFFFFF; }
+.btn-ghost { background: $surface; color: $ink-2; border-color: $rule; }
+.btn-quiet { background: transparent; color: $purple-deep; }
+.btn-danger { background: $critical; color: #FFFFFF; }
+.btn.is-disabled, .btn[disabled] { opacity: .5; }
+
+/* —— 输入 —— */
+.input {
+  width: 100%;
+  min-height: $tap;
+  padding: 0 $sp-3;
+  background: $field;
+  border: 1px solid transparent;
+  border-radius: $radius;
+  font-size: $fs-base;
+  color: $ink;
+}
+.input-sm { min-height: 68rpx; font-size: $fs-sm; }
+.textarea {
+  width: 100%;
+  min-height: 180rpx;
+  padding: $sp-3;
+  background: $field;
+  border-radius: $radius;
+  font-size: $fs-base;
+  color: $ink;
+  line-height: 1.6;
+}
+.field { display: block; }
+.field-label {
+  display: block;
+  font-size: $fs-sm;
+  color: $ink-2;
+  margin-bottom: $sp-1;
+}
+.select {
+  min-height: 68rpx;
+  padding: 0 $sp-2;
+  background: $field;
+  border-radius: $radius-sm;
+  font-size: $fs-sm;
+  color: $ink-2;
+}
+
+/* —— 分区块（今日页的五分区） —— */
+.block {
+  background: $surface;
+  border-radius: $radius-lg;
+  padding: $sp-4;
+  margin-bottom: $sp-3;
+  box-shadow: $lift-1;
+}
+.block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $sp-2;
+  margin-bottom: $sp-3;
+}
+.block-title { font-size: $fs-md; font-weight: 650; }
+.block-note { font-size: $fs-sm; color: $ink-3; }
+.hint { font-size: $fs-xs; color: $ink-3; margin-top: $sp-2; }
+
+/* 分区身份色（左侧色条，与 002 一致） */
+.block[data-accent="happy"]     { border-left: 6rpx solid $amber; }
+.block[data-accent="unhappy"]   { border-left: 6rpx solid $rose; }
+.block[data-accent="reflect"]   { border-left: 6rpx solid $pine; }
+.block[data-accent="improve"]   { border-left: 6rpx solid $purple; }
+.block[data-accent="gain"]      { border-left: 6rpx solid $green; }
+.block[data-accent="mood"]      { border-left: 6rpx solid $purple; }
+.block[data-accent="plain"]     { border-left: 6rpx solid $slate; }
+
+/* —— 列表行 —— */
+.rows { display: flex; flex-direction: column; }
+.row {
+  display: flex;
+  align-items: center;
+  gap: $sp-3;
+  padding: $sp-3 0;
+  border-bottom: 1px solid $rule-2;
+  width: 100%;
+}
+.row:last-child { border-bottom: 0; }
+.row-main { flex: 1; min-width: 0; }
+.row-title { font-size: $fs-base; color: $ink; }
+.row-sub { font-size: $fs-sm; color: $ink-3; margin-top: 2rpx; }
+.row-value { font-size: $fs-sm; color: $ink-3; flex: none; text-align: right; }
+.row-clickable { background: none; text-align: left; }
+.row-clickable:active { background: $field-2; }
+
+/* —— 徽标 —— */
+.badge {
+  display: inline-block;
+  margin-left: 10rpx;
+  padding: 2rpx 14rpx;
+  border-radius: $radius-pill;
+  background: $field-3;
+  color: $ink-3;
+  font-size: $fs-xs;
+  font-weight: 600;
+}
+.badge.is-ok { background: $field-7; color: $green; }
+.badge.is-warn { background: $field-2; color: $amber-deep; }
+.badge.is-bad { background: $field-8; color: $critical; }
+
+/* —— 空态 —— */
+.empty { padding: $sp-6 0; text-align: center; }
+.empty-mark { font-size: 48rpx; opacity: .5; margin-bottom: $sp-2; }
+.empty-title { font-size: $fs-md; color: $ink-2; }
+.empty-note { font-size: $fs-sm; color: $ink-3; margin-top: 8rpx; }
+
+/* —— 提示条 —— */
+.notice {
+  display: flex;
+  align-items: center;
+  gap: $sp-2;
+  padding: $sp-3;
+  border-radius: $radius;
+  background: $brand-soft;
+  color: $brand-deep;
+  font-size: $fs-sm;
+  margin-bottom: $sp-3;
+}
+.notice.is-warn { background: $banner-bg; color: $banner-ink; }
+.notice-action { margin-left: auto; color: inherit; font-size: $fs-sm; text-decoration: underline; }
+
+/* —— 指标块 —— */
+.stat-grid { display: flex; flex-wrap: wrap; gap: $sp-3; margin-bottom: $sp-4; }
+.stat-card {
+  flex: 1 1 200rpx;
+  background: $surface;
+  border-radius: $radius-lg;
+  padding: $sp-3;
+  box-shadow: $lift-1;
+}
+.stat-label { font-size: $fs-xs; color: $ink-3; }
+.stat-value {
+  margin-top: 6rpx;
+  font-size: $fs-2xl;
+  font-weight: 650;
+  color: $ink;
+  display: flex;
+  align-items: baseline;
+  gap: 6rpx;
+}
+.stat-unit { font-size: $fs-sm; font-weight: 500; color: $ink-3; }
+
+.stat-row { display: flex; flex-wrap: wrap; gap: $sp-3; }
+.tile {
+  flex: 1 1 150rpx;
+  background: $field;
+  border-radius: $radius;
+  padding: $sp-3;
+}
+.tile-label { font-size: $fs-xs; color: $ink-3; }
+.tile-value {
+  margin-top: 4rpx;
+  font-size: $fs-xl;
+  font-weight: 650;
+  color: $ink;
+  display: flex;
+  align-items: baseline;
+  gap: 4rpx;
+}
+.tile-unit { font-size: $fs-sm; font-weight: 500; color: $ink-3; }
+
+/* —— 标签芯片 —— */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6rpx;
+  padding: 6rpx 16rpx;
+  border-radius: $radius-pill;
+  background: $field-2;
+  color: $ink-2;
+  font-size: $fs-sm;
+}
+.chip.is-on { background: $brand; color: $chip-on-fg; }
+.chip-emoji { font-size: $fs-base; }
+
+/* —— 分段控件 —— */
+.segmented {
+  display: inline-flex;
+  background: $field;
+  border-radius: $radius;
+  padding: 4rpx;
+}
+.chip-btn {
+  padding: 10rpx 24rpx;
+  border-radius: $radius-sm;
+  font-size: $fs-sm;
+  color: $ink-2;
+  background: none;
+}
+.chip-btn.is-on { background: $surface; color: $ink; font-weight: 600; box-shadow: $lift-1; }
+
+/* —— 工具栏 —— */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: $sp-2;
+  flex-wrap: wrap;
+  margin-bottom: $sp-4;
+}
+.toolbar-spacer { flex: 1; }
+
+/* —— 加载 / 错误 —— */
+.muted { color: $ink-3; font-size: $fs-sm; }
+.err { color: $critical; font-size: $fs-sm; }
+.loading { padding: $sp-6 0; text-align: center; color: $ink-3; font-size: $fs-sm; }
+
+/* —— 轻提示 —— */
+.toast-host {
+  position: fixed;
+  left: 0; right: 0; bottom: 160rpx;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $sp-2;
+  pointer-events: none;
+}
+.toast {
+  max-width: 620rpx;
+  padding: 20rpx 28rpx;
+  border-radius: $radius;
+  background: $ink;
+  color: $surface;
+  font-size: $fs-sm;
+  box-shadow: $lift-2;
+}
+.toast.is-warn { background: $critical; }
+.toast.is-good { background: $green; }
+
+/* —— 附件 —— */
+.attach-strip { display: flex; flex-wrap: wrap; gap: $sp-2; align-items: flex-start; }
+.attach-cell {
+  position: relative;
+  width: 148rpx;
+  height: 148rpx;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  background: $field-10;
+}
+.attach-img { width: 100%; height: 100%; display: block; }
+.attach-del {
+  position: absolute;
+  top: 8rpx;
+  right: 8rpx;
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background: rgba(43, 36, 32, .55);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: $fs-xs;
+}
+.attach-add {
+  width: 148rpx;
+  height: 148rpx;
+  border-radius: $radius-lg;
+  border: 2rpx dashed $rule-strong;
+  background: $field-10;
+  color: $ink-3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6rpx;
+  font-size: $fs-xs;
+}
+.attach-add-ico { font-size: $fs-lg; }
+.attach-note { display: block; font-size: $fs-xs; color: $ink-3; margin-top: $sp-2; }
+
+/* —— 数据表（图表的表格视图） —— */
+.data-table { width: 100%; border-collapse: collapse; font-size: $fs-sm; }
+.data-table th, .data-table td {
+  text-align: left;
+  padding: 14rpx 12rpx;
+  border-bottom: 1px solid $rule-2;
+  color: $ink-2;
+}
+.data-table th { color: $ink-3; font-weight: 600; }
+.data-table td.num, .data-table th.num { text-align: right; font-variant-numeric: tabular-nums; }

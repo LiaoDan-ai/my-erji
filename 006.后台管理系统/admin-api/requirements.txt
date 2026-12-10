@@ -1,0 +1,4 @@
+# 后台管理端依赖（与 005 用户端一致）
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pymysql>=1.1

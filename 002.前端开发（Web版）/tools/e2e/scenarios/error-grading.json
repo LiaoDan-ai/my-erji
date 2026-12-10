@@ -1,0 +1,37 @@
+[
+  {
+    "eval": "(async()=>{const u='分级'+Date.now().toString().slice(-6);const r=await fetch('http://127.0.0.1:8000/api/auth/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password:'test1234'})});const d=await r.json();localStorage.setItem('diary.token.v1',d.token);localStorage.setItem('diary.user.v1',JSON.stringify(d.user));localStorage.setItem('diary.settings.v1',JSON.stringify({onboardingDone:true,reminderEnabled:false}));return '① 注册 '+u;})()"
+  },
+  {
+    "goto": "http://127.0.0.1:8780/index.html?eg=1#/today",
+    "after": 4000
+  },
+  {
+    "eval": "'② 正常态：在应用里='+(document.querySelector('#auth-username')?'✗':'✓')"
+  },
+  {
+    "eval": "(async()=>{const m=await import('/js/core/api.js');try{await m.auth.login('不存在的用户','x');return '③ 登录失败：未抛错 ✗';}catch(e){return '③ 登录失败抛错：status='+e.status+' kind='+e.kind+' msg='+e.message;}})()"
+  },
+  {
+    "eval": "(async()=>{const m=await import('/js/core/api.js');const t=localStorage.getItem('diary.token.v1');const r=await fetch('http://127.0.0.1:8000/api/entries',{headers:{'Authorization':'Bearer '+t}});return '④ 正常接口：'+r.status;})()"
+  },
+  {
+    "eval": "(async()=>{const m=await import('/js/core/api.js');try{await m.entries.list();return '⑤ 列表：未抛错';}catch(e){return '⑤ 列表异常：status='+e.status+' kind='+e.kind;}})()"
+  },
+  {
+    "eval": "(async()=>{const t=localStorage.getItem('diary.token.v1');const r=await fetch('http://127.0.0.1:8000/api/auth/logout',{method:'POST',headers:{'Authorization':'Bearer '+t}});return '⑥ 吊销会话：'+r.status;})()"
+  },
+  {
+    "goto": "http://127.0.0.1:8780/index.html?eg=2#/today",
+    "after": 4500
+  },
+  {
+    "eval": "'⑦ 令牌失效后：路由='+location.hash+' | 有登录框='+(document.querySelector('#auth-username')?'✓ 是':'✗ 否')+' | 令牌='+(localStorage.getItem('diary.token.v1')?'✗ 还在':'✓ 已清')+' | 提示='+(((document.querySelector('.auth-error')||{}).textContent)||'（无）')"
+  },
+  {
+    "eval": "(async()=>{const m=await import('/js/core/api.js');try{await m.entries.list();return '⑧ 未登录时列表：未抛错 ✗';}catch(e){return '⑧ 未登录时列表：status='+e.status+' kind='+e.kind;}})()"
+  },
+  {
+    "eval": "'⑨ 无致命错误：'+(document.getElementById('fatal')?'✗ 有':'✓ 无')"
+  }
+]

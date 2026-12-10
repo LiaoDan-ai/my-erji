@@ -1,0 +1,117 @@
+/* ============================================================
+   uni.scss —— 设计令牌（SCSS 变量）
+
+   与 002 的 css/tokens.css 一一对应。
+   002 用 CSS 自定义属性，跨端（尤其 nvue / 小程序）对 CSS 变量支持有限，
+   所以这里用 SCSS 变量；JS 侧读 utils/theme.js 的常量。
+
+   单位换算：002 用 px（375 宽基准），这里用 rpx（750 基准），
+   所以 002 的 1px ≈ 这里的 2rpx。
+   ============================================================ */
+
+/* —— 纸 —— */
+$paper:        #FBF4EA;
+$paper-deep:   #E7DED0;
+$surface:      #FFFFFF;
+$surface-2:    #FAEDE4;
+
+/* —— 便签底色 —— */
+$field:        #F8F0E5;
+$field-2:      #F4EBDC;
+$field-3:      #F6DDB4;
+$field-4:      #F1E9F2;
+$field-5:      #F1E8DC;
+$field-6:      #F8EAD3;
+$field-7:      #EFE4D4;
+$field-8:      #E4E8EF;
+$field-9:      #FBF6EE;
+$field-10:     #F0E6D6;
+
+/* —— 墨 —— */
+$ink:          #1D2129;
+$ink-2:        #4E5969;
+$ink-3:        #A3907B;
+$ink-4:        #C3B2A0;
+$rule:         #EFE4D4;
+$rule-2:       #F1E8DC;
+$rule-strong:  #CBBBA7;
+
+/* —— 陶土红：品牌色 —— */
+$brand:        #B65C3C;
+$brand-deep:   #9E4E33;
+$brand-soft:   #FAEDE4;
+$brand-line:   #F3D2BF;
+
+/* —— 分区身份色 —— */
+$purple:       #8F5FA8;
+$purple-deep:  #7E5E9C;
+$purple-soft:  #F1E9F2;
+$amber:        #9E6624;
+$amber-dot:    #D9A05A;
+$amber-deep:   #B0641E;
+$rose:         #B2506B;
+$pine:         #4A8069;
+$green:        #5A7F53;
+$slate:        #4E5969;
+
+/* —— 图表 —— */
+$chart:        #C0803C;
+$chart-grid:   #EFE4D4;
+$chart-axis:   #CBBBA7;
+$chart-ink:    #A3907B;
+
+/* —— 情绪色阶（数据色，勿与界面身份色混用） —— */
+$m5: #B25E05;
+$m4: #DE9C3C;
+$m3: #7C8695;
+$m2: #6FA6DF;
+$m1: #24569E;
+
+/* —— 状态色与容器底 —— */
+$chip-on-fg:      #FFFFFF;
+$col-todo-bg:     #F5EDE1;
+$col-doing-bg:    #FBF4EA;
+$col-done-bg:     #EDF3E9;
+$banner-bg:       #F7E9F1;
+$banner-ink:      #9E2F63;
+$good:            #5A7F53;
+$critical:        #B2506B;
+
+/* —— 阴影 —— */
+$lift-1: 0 2rpx 4rpx rgba(93, 73, 58, .06);
+$lift-2: 0 16rpx 56rpx rgba(93, 73, 58, .14);
+
+/* —— 字体 —— */
+$font-sans: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", -apple-system, system-ui, sans-serif;
+$font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+/* —— 字号（002 是 px，这里给 rpx） —— */
+$fs-xs:   22rpx;
+$fs-sm:   24rpx;
+$fs-base: 26rpx;
+$fs-md:   28rpx;
+$fs-lg:   32rpx;
+$fs-xl:   40rpx;
+$fs-2xl:  48rpx;
+$fs-hero: 52rpx;
+
+/* —— 间距 —— */
+$sp-1: 8rpx;
+$sp-2: 16rpx;
+$sp-3: 24rpx;
+$sp-4: 32rpx;
+$sp-5: 48rpx;
+$sp-6: 64rpx;
+$sp-7: 96rpx;
+
+/* —— 圆角 —— */
+$radius-xs:   6rpx;
+$radius-sm:   12rpx;
+$radius:      16rpx;
+$radius-md:   18rpx;
+$radius-lg:   24rpx;
+$radius-xl:   28rpx;
+$radius-pill: 999rpx;
+
+/* —— 触控目标 —— */
+$tap: 88rpx;

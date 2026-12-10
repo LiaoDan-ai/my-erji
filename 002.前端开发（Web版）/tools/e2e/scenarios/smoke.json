@@ -1,0 +1,20 @@
+[
+  { "goto": "http://127.0.0.1:8780/tools/e2e/seed.html", "after": 1800 },
+  { "wait": 900 },
+  { "eval": "(async()=>{const m=await import('/js/core/store.js');const l=await m.allEntries();const e=l.find(x=>x.improvements&&x.improvements.length);window.__eid=e?e.id:(l[0]&&l[0].id);const d=new Date();const ws=new Date(d);ws.setDate(d.getDate()-((d.getDay()+6)%7));const p=ws.getFullYear()+'-'+String(ws.getMonth()+1).padStart(2,'0')+'-'+String(ws.getDate()).padStart(2,'0');window.__wk=p;return '准备 entry='+window.__eid+' week='+p;})()" },
+  { "hash": "#/today", "after": 700 },
+  { "hash": "#/calendar", "after": 700 },
+  { "hash": "#/timeline", "after": 700 },
+  { "hash": "#/insights", "after": 700 },
+  { "eval": "(async()=>{location.hash='#/report/'+window.__wk;await new Promise(r=>setTimeout(r,1200));return '周报页：'+(document.querySelector('#fatal')?'错误':'正常')+' · 标题='+(document.querySelector('.report-range')?.textContent||'无');})()" },
+  { "hash": "#/improvements", "after": 700 },
+  { "hash": "#/achievements", "after": 700 },
+  { "hash": "#/tags", "after": 700 },
+  { "hash": "#/search?q=工作", "after": 700 },
+  { "hash": "#/trash", "after": 700 },
+  { "hash": "#/settings", "after": 700 },
+  { "hash": "#/settings?sub=data", "after": 700 },
+  { "hash": "#/settings?sub=account", "after": 700 },
+  { "eval": "(async()=>{location.hash='#/entry/'+window.__eid;await new Promise(r=>setTimeout(r,1200));return '详情页：'+(document.querySelector('#fatal')?'错误':'正常');})()" },
+  { "eval": "document.querySelectorAll('#fatal').length ? '有全局错误' : '✓ 全部路由无错误'" }
+]

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>日记本</title>
+<meta name="description" content="每天 3 分钟，把一天过明白。结构化复盘型个人日记。">
+<meta name="theme-color" content="#F4F5F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14161A" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<!-- 后端接口地址：开发时指向本地后端；部署时改成同源（留空即用当前站） -->
+<meta name="api-base" content="http://127.0.0.1:8000/api">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="日记本">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.svg">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/views.css">
+</head>
+<body>
+  <a class="skip-link" href="#view">跳到主要内容</a>
+
+  <!-- 隐私锁：解锁前覆盖全屏 -->
+  <div id="lock-screen" class="lock-screen" hidden>
+    <div class="lock-card">
+      <div class="lock-seal" aria-hidden="true">封</div>
+      <h1 class="lock-title">日记本已上锁</h1>
+      <p class="lock-hint" id="lock-hint">输入 4–6 位密码解锁</p>
+      <div class="lock-dots" id="lock-dots" aria-hidden="true"></div>
+      <input id="lock-input" class="lock-input" type="password" inputmode="numeric" autocomplete="off"
+             maxlength="6" aria-label="解锁密码" hidden>
+      <p class="lock-error" id="lock-error" role="alert" aria-live="polite"></p>
+      <button class="btn btn-ghost btn-block" id="lock-reset" type="button">忘记密码？清除数据重置</button>
+    </div>
+  </div>
+
+  <div class="app" id="app">
+    <!-- 桌面端侧边栏 -->
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+      <div class="sidebar-brand">
+        <span class="brand-seal" aria-hidden="true">日</span>
+        <span class="brand-name">日记本</span>
+      </div>
+      <div class="streak-card" id="streak-card"></div>
+      <nav class="sidebar-nav" id="sidebar-nav"></nav>
+      <div class="sidebar-foot">
+        <p class="sidebar-note">日记只保存在这台设备上</p>
+        <p class="sidebar-version mono" id="sidebar-version"></p>
+      </div>
+    </aside>
+
+    <div class="frame">
+      <header class="topbar" id="topbar">
+        <div class="topbar-l" id="topbar-l"></div>
+        <div class="topbar-r" id="topbar-r"></div>
+      </header>
+
+      <div id="banner-host" class="banner-host" hidden></div>
+
+      <main class="view" id="view" tabindex="-1"></main>
+
+      <nav class="tabbar" id="tabbar" aria-label="主导航"></nav>
+    </div>
+  </div>
+
+  <div id="toast-host" class="toast-host" aria-live="polite"></div>
+  <div id="sheet-host"></div>
+  <div id="chart-host" class="chart-host"></div>
+
+  <script type="module" src="js/main.js"></script>
+  <script>
+    // 全局错误边界：任何未捕获异常都要给出可读提示，而不是白屏（NFR-11）
+    window.addEventListener('error', function (e) {
+      if (document.getElementById('fatal')) return;
+      var box = document.createElement('div');
+      box.id = 'fatal';
+      box.setAttribute('role', 'alert');
+      box.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:200;background:#DC3C3D;color:#fff;padding:12px 14px;border-radius:10px;font:13px/1.5 system-ui;box-shadow:0 8px 26px rgba(0,0,0,.3)';
+      box.textContent = '出了点问题：' + (e.message || '未知错误') + '。你的日记仍在本地，刷新页面通常能恢复。';
+      document.body.appendChild(box);
+    });
+    window.addEventListener('unhandledrejection', function (e) {
+      var box = document.getElementById('fatal');
+      if (box) return;
+      box = document.createElement('div');
+      box.id = 'fatal';
+      box.setAttribute('role', 'alert');
+      box.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:200;background:#DC3C3D;color:#fff;padding:12px 14px;border-radius:10px;font:13px/1.5 system-ui';
+      box.textContent = '出了点问题：' + ((e.reason && e.reason.message) || '未知错误');
+      document.body.appendChild(box);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+[
+  { "eval": "(async()=>{const u='被踢'+Date.now().toString().slice(-6);const r=await fetch('http://127.0.0.1:8000/api/auth/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password:'test1234'})});const d=await r.json();localStorage.setItem('diary.token.v1',d.token);localStorage.setItem('diary.user.v1',JSON.stringify(d.user));localStorage.setItem('diary.settings.v1',JSON.stringify({onboardingDone:true,reminderEnabled:false}));return '① 注册并登录：'+u;})()" },
+  { "goto": "http://127.0.0.1:8780/index.html?rv=1#/today", "after": 4000 },
+  { "eval": "'② 登录态正常：在登录页='+(document.querySelector('#auth-username')?'✗ 是':'✓ 否')+' | 路由='+location.hash" },
+
+  { "eval": "(async()=>{const t=localStorage.getItem('diary.token.v1');const r=await fetch('http://127.0.0.1:8000/api/auth/logout',{method:'POST',headers:{'Authorization':'Bearer '+t}});return '③ 管理员强制下线（吊销会话）：'+r.status;})()" },
+
+  { "goto": "http://127.0.0.1:8780/index.html?rv=2#/today", "after": 4500 },
+  { "eval": "'④ 刷新后自动跳登录页：路由='+location.hash+' | 有登录框='+(document.querySelector('#auth-username')?'✓ 是':'✗ 否')" },
+  { "eval": "'⑤ 没有「应用没能启动」：'+(document.getElementById('view').innerText.includes('应用没能启动')?'✗ 出现了':'✓ 没有')" },
+  { "eval": "'⑥ 本地会话已清：令牌='+(localStorage.getItem('diary.token.v1')?'✗ 还在':'✓ 已清')+' 缓存用户='+(localStorage.getItem('diary.user.v1')?'✗ 还在':'✓ 已清')" },
+
+  { "eval": "(async()=>{const u='再登'+Date.now().toString().slice(-6);const r=await fetch('http://127.0.0.1:8000/api/auth/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password:'test1234'})});const d=await r.json();localStorage.setItem('diary.token.v1',d.token);localStorage.setItem('diary.user.v1',JSON.stringify(d.user));return '⑦ 重新登录：'+u;})()" },
+  { "goto": "http://127.0.0.1:8780/index.html?rv=3#/today", "after": 4000 },
+  { "eval": "'⑧ 重新登录后能进应用：在登录页='+(document.querySelector('#auth-username')?'✗ 是':'✓ 否')+' | 路由='+location.hash+' | 无致命错误='+(document.getElementById('fatal')?'✗ 有':'✓ 无')" },
+  { "shot": "D:/tmp-shots/rv01-relogin.png" }
+]

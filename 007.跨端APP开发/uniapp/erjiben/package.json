@@ -1,0 +1,32 @@
+{
+  "name": "diary-uniapp",
+  "version": "1.2.0",
+  "description": "日记本 · 跨端 App（iOS / Android / 微信小程序）",
+  "private": true,
+  "scripts": {
+    "dev:h5": "node tools/uni.js -p h5",
+    "dev:mp-weixin": "node tools/uni.js -p mp-weixin",
+    "dev:app": "node tools/uni.js -p app",
+    "build:h5": "node tools/uni.js build -p h5",
+    "build:mp-weixin": "node tools/uni.js build -p mp-weixin",
+    "build:app": "node tools/uni.js build -p app"
+  },
+  "dependencies": {
+    "@dcloudio/uni-app": "3.0.0-5030920261208002",
+    "@dcloudio/uni-app-plus": "3.0.0-5030920261208002",
+    "@dcloudio/uni-components": "3.0.0-5030920261208002",
+    "@dcloudio/uni-h5": "3.0.0-5030920261208002",
+    "@dcloudio/uni-mp-weixin": "3.0.0-5030920261208002",
+    "vue": "^3.4.21"
+  },
+  "devDependencies": {
+    "@dcloudio/uni-cli-shared": "3.0.0-5030920261208002",
+    "@dcloudio/vite-plugin-uni": "3.0.0-5030920261208002",
+    "sass": "^1.109.0",
+    "sass-loader": "^17.1.1",
+    "vite": "5.2.8"
+  },
+  "uni-app": {
+    "scripts": {}
+  }
+}

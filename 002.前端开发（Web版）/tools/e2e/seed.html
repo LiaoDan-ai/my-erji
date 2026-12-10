@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>seed</title></head>
+<body>
+<script>
+// 仅用于本地验证：写入演示数据后跳转到应用。验证完成后会被删除。
+const SAMPLES = [
+  { happy: ['把拖了两周的季度复盘写完了', '同事请我喝了咖啡', '早睡了一次，起床没那么痛苦'], unhappy: ['会上方案被否了', '地铁晚点，迟到了 20 分钟'], reflection: '方案被否可能是我只讲了结论没讲过程。下次先讲思路再讲方案。', gains: ['学会了先讲逻辑再讲细节'], tags: ['工作', '成长'], score: 3 },
+  { happy: ['和家里通了很久电话', '做了顿好吃的饭'], unhappy: ['又熬夜了', '有点焦虑'], reflection: '焦虑多半来自事情没写下来。写下来之后好像就没那么吓人了。', improvements: [{ c: '每天 23 点前放下手机', s: 'todo', d: '2026-12-05' }], gains: ['发现把焦虑写下来会减轻'], tags: ['家庭', '健康'], score: 4 },
+  { happy: ['完成了读书笔记', '天气特别好'], unhappy: ['事情有点多，脑子一直是满的'], reflection: '一天塞了太多事。可能需要排优先级，而不是都做。', improvements: [{ c: '每天只定三件要紧的事', s: 'done' }, { c: '把杂事集中到下午处理', s: 'doing' }], gains: ['尝试了要事优先'], tags: ['学习', '成长'], score: 3 },
+  { happy: ['被朋友拉去爬山，山顶很安静'], unhappy: ['下山时崴了脚'], reflection: '心情好的时候人会更愿意出门。出门这件事本身就有用。', gains: ['知道走路能把情绪拉回来'], tags: ['社交', '健康'], score: 5 },
+  { happy: ['把存款的账算清楚了'], unhappy: ['还是存不下钱'], reflection: '不是收入不够，是没记账就不知道自己花了多少。', improvements: [{ c: '每周日晚上记账', s: 'doing', d: '2026-12-01' }], gains: ['弄清了钱的去向'], tags: ['财务'], score: 3 },
+  { happy: ['做出了一个自己满意的方案'], unhappy: ['被问了三个没准备到的问题'], reflection: '准备得再多也有意外。把"被问住了"当成常态，反应会好很多。', gains: ['练了临场应对'], tags: ['工作'], score: 4 },
+  { happy: ['今天什么都没安排，休息了一整天'], unhappy: ['休息时反而有点心虚'], reflection: '休息不需要用产出来证明。', gains: ['学会不带愧疚地休息'], tags: ['健康'], score: 4 },
+];
+
+function pad(n) { return String(n).padStart(2, '0'); }
+function toStr(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function uid() { return 'seed-' + Math.random().toString(36).slice(2, 10); }
+
+const entries = [];
+const today = new Date();
+for (let i = 0; i < 56; i++) {
+  const d = new Date(today);
+  d.setDate(d.getDate() - i);
+  if (i % 9 === 5) continue;               // 制造断档
+  const s = SAMPLES[i % SAMPLES.length];
+  const date = toStr(d);
+  const blank = i === 3;   // 故意留一篇没选心情、没写内容的，覆盖空数据渲染路径
+  entries.push({
+    id: uid(), date,
+    title: `${d.getMonth() + 1}月${d.getDate()}日`,
+    mood: blank ? { score: undefined, tags: [] } : { score: s.score, tags: i % 4 === 0 ? ['平静'] : [] },
+    happy: blank ? [] : s.happy.slice(), unhappy: blank ? [] : s.unhappy.slice(),
+    reflection: blank ? '' : s.reflection,
+    improvements: (s.improvements || []).map(x => ({
+      id: uid(), content: x.c, status: x.s,
+      dueDate: x.d, doneDate: x.s === 'done' ? new Date().toISOString() : null,
+      createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(),
+    })),
+    gains: s.gains.slice(), tags: s.tags.slice(), attachments: [],
+    templateId: 'standard5', completed: true, completedAt: new Date().toISOString(),
+    starred: false, wordCount: 40 + (i % 60),
+    createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(),
+    syncVersion: 0, schemaVersion: 1,
+  });
+}
+
+const req = indexedDB.open('diary-db', 1);
+req.onupgradeneeded = () => {
+  const db = req.result;
+  if (!db.objectStoreNames.contains('entries')) {
+    const s = db.createObjectStore('entries', { keyPath: 'id' });
+    s.createIndex('date', 'date', { unique: true });
+    s.createIndex('updatedAt', 'updatedAt');
+  }
+  if (!db.objectStoreNames.contains('attachments')) db.createObjectStore('attachments', { keyPath: 'id' });
+  if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta', { keyPath: 'key' });
+};
+req.onsuccess = () => {
+  const db = req.result;
+  const t = db.transaction('entries', 'readwrite');
+  const store = t.objectStore('entries');
+  store.clear();
+  entries.forEach(e => store.put(e));
+  localStorage.setItem('diary.settings.v1', JSON.stringify({
+    reminderEnabled: true, reminderTime: '22:00',
+    reminderText: '今天还没写日记，花 3 分钟回顾一下吧',
+    weeklyReportEnabled: true, weeklyReportTime: '20:00', weeklyReportDay: 5,
+    theme: 'system', fontScale: 'md', templateId: 'standard5',
+    promptsEnabled: true, promptRotationEnabled: true,
+    privacyLockEnabled: false, pinHash: null, pinSalt: null, biometricEnabled: false,
+    customTags: [], cloudSyncEnabled: false, onboardingDone: true, analyticsEnabled: true,
+    lastOpenedDate: null, lastNotifiedDate: null, lastWeeklyNotifiedKey: null, collapsedSections: [],
+  }));
+  t.oncomplete = () => { location.replace('../../index.html' + (location.hash || '#/today')); };
+};
+</script>
+</body></html>

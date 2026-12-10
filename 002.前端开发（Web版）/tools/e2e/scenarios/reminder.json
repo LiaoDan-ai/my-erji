@@ -1,0 +1,28 @@
+[
+  {
+    "goto": "http://127.0.0.1:8780/index.html",
+    "after": 1800
+  },
+  {
+    "wait": 700
+  },
+  {
+    "hash": "#/settings?sub=reminder",
+    "after": 1000
+  },
+  {
+    "eval": "'① 初始状态：' + [...document.querySelectorAll('.remind-status-row')].map(r=>r.innerText.split(String.fromCharCode(10)).join('=')).join(' | ')"
+  },
+  {
+    "eval": "(async()=>{const inp=document.querySelector('.field .input-sm[type=time]');const d=new Date(Date.now()+3*3600000);inp.value=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');inp.dispatchEvent(new Event('change'));await new Promise(x=>setTimeout(x,600));return '② 改为 '+inp.value+' 后：' + [...document.querySelectorAll('.remind-status-row')].map(r=>r.innerText.split(String.fromCharCode(10)).join('=')).join(' | ');})()"
+  },
+  {
+    "eval": "(()=>{const rows=[...document.querySelectorAll('.remind-status-row')].map(r=>r.innerText.split(String.fromCharCode(10)).join('='));const hm=s=>(s.match(/[0-9]{2}:[0-9]{2}/)||[])[0];const t=rows.find(r=>r.startsWith('提醒时间'));const n=rows.find(r=>r.startsWith('下次提醒'));const ok=t&&n&&hm(t)===hm(n);return '③ 面板时间与下次提醒一致：'+(ok?'✓ 一致':'✗ 不一致 '+JSON.stringify(rows));})()"
+  },
+  {
+    "eval": "(async()=>{const inp=document.querySelector('.field .input-sm[type=time]');const d=new Date(Date.now()+6*3600000);inp.value=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');inp.dispatchEvent(new Event('change'));await new Promise(x=>setTimeout(x,600));const rows=[...document.querySelectorAll('.remind-status-row')].map(r=>r.innerText.split(String.fromCharCode(10)).join('='));const hm=s=>(s.match(/[0-9]{2}:[0-9]{2}/)||[])[0];const t=rows.find(r=>r.startsWith('提醒时间'));const n=rows.find(r=>r.startsWith('下次提醒'));return '④ 二次改动后仍一致：'+(t&&n&&hm(t)===hm(n)?'✓':'✗ '+JSON.stringify(rows));})()"
+  },
+  {
+    "shot": "D:/tmp-shots/pp01-reminder-sync.png"
+  }
+]

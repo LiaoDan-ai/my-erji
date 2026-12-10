@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>日记本 · 管理端</title>
+<meta name="description" content="日记本后台管理端：用户、数据统计、会话与运维。只读数据，不改数据库结构。">
+<meta name="color-scheme" content="light dark">
+<!-- 管理服务地址：开发时指向本地 admin-api（8001）；部署到同源时留空 -->
+<meta name="admin-api-base" content="http://127.0.0.1:8001/api/admin">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div class="admin-shell">
+
+  <!-- 侧边栏 -->
+  <aside class="side">
+    <div class="side-brand">
+      <span class="side-seal" aria-hidden="true">管</span>
+      <div class="side-brand-meta">
+        <div class="side-brand-name">日记本</div>
+        <div class="side-brand-sub">管理端</div>
+      </div>
+    </div>
+
+    <nav class="side-nav" id="side-nav" aria-label="管理导航"></nav>
+
+    <div class="side-foot" id="user-box"></div>
+  </aside>
+
+  <!-- 主区 -->
+  <div class="frame">
+    <header class="topbar">
+      <div class="topbar-l" id="top-title">概览</div>
+      <div class="topbar-r" id="top-right"></div>
+    </header>
+
+    <main class="view" id="view" tabindex="-1"></main>
+  </div>
+</div>
+
+<div id="toast-host" class="toast-host" aria-live="polite"></div>
+<div id="sheet-host"></div>
+<div id="chart-host" class="chart-host"></div>
+
+<script type="module" src="js/main.js"></script>
+<script>
+  // 全局错误边界：白屏不如给一句人话
+  window.addEventListener('error', function (e) {
+    if (document.getElementById('fatal')) return;
+    var box = document.createElement('div');
+    box.id = 'fatal';
+    box.setAttribute('role', 'alert');
+    box.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:200;background:#DC3C3D;color:#fff;padding:12px 14px;border-radius:10px;font:13px/1.5 system-ui;box-shadow:0 8px 26px rgba(0,0,0,.3)';
+    box.textContent = '出了点问题：' + (e.message || '未知错误') + '。刷新页面通常能恢复。';
+    document.body.appendChild(box);
+  });
+</script>
+</body>
+</html>
